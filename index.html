@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Tour Guide</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Welcome to Online Tour Guide!</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <span class="navbar-text ms-auto text-white fw-semibold">
+        Search to get started!
+      </span>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4 text-center">
+  <input
+    type="text"
+    id="searchInput"
+    class="form-control form-control-lg mb-3"
+    placeholder="Search country and category (ex: restaurants australia)"
+  >
+
+  <button class="btn btn-dark btn-lg" onclick="handleSearch()">
+    Search
+  </button>
+</div>
+
+
+<!-- Grid of Cards with Dropdowns -->
+<section class="container my-4">
+  <div class="row g-4 text-center">
+
+    <!-- Restaurants Card -->
+    <div class="col-md-4">
+      <div class="dropdown h-100">
+        <button class="btn p-0 w-100 h-100 dropdown-toggle border-0 shadow-sm rounded hover-card" type="button" id="restaurantsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/AromaEspressoBarDowntownMarkham.jpg/250px-AromaEspressoBarDowntownMarkham.jpg" class="card-img-top rounded-top" alt="Restaurants">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Restaurants</h5>
+            </div>
+          </div>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="restaurantsDropdown">
+          <li><a class="dropdown-item" href="pages-Australia-restaurants.html">Australia</a></li>
+          <li><a class="dropdown-item" href="pages-France-restaurants.html">France</a></li>
+          <li><a class="dropdown-item" href="pages-Japan-restaurants.html">Japan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Fun Activities Card -->
+    <div class="col-md-4">
+      <div class="dropdown h-100">
+        <button class="btn p-0 w-100 h-100 dropdown-toggle border-0 shadow-sm rounded hover-card" type="button" id="funDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/OctopushTwoPlayers28092009.JPG/500px-OctopushTwoPlayers28092009.JPG" class="card-img-top rounded-top" alt="Fun Activities">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Fun Activities</h5>
+            </div>
+          </div>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="funDropdown">
+          <li><a class="dropdown-item" href="pages-fun-Australia.html">Australia</a></li>
+          <li><a class="dropdown-item" href="pages-fun-france.html">France</a></li>
+          <li><a class="dropdown-item" href="pages-fun-japan.html">Japan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Outdoor Activities Card -->
+    <div class="col-md-4">
+      <div class="dropdown h-100">
+        <button class="btn p-0 w-100 h-100 dropdown-toggle border-0 shadow-sm rounded hover-card" type="button" id="outdoorDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Biskeri-_Camping_I_IMG_7238.jpg/330px-Biskeri-_Camping_I_IMG_7238.jpg" class="card-img-top rounded-top" alt="Outdoor Activities">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Outdoor Activities</h5>
+            </div>
+          </div>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="outdoorDropdown">
+          <li><a class="dropdown-item" href="pages-outdoor-australia.html">Australia</a></li>
+          <li><a class="dropdown-item" href="pages-outdoor-france.html">France</a></li>
+          <li><a class="dropdown-item" href="pages-outdoor-japan.html">Japan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Most Popular Card -->
+    <div class="col-md-4">
+      <div class="dropdown h-100">
+        <button class="btn p-0 w-100 h-100 dropdown-toggle border-0 shadow-sm rounded hover-card" type="button" id="popularDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Stranger_Things_logo.png/250px-Stranger_Things_logo.png" class="card-img-top rounded-top" alt="Most Popular">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Most Popular</h5>
+            </div>
+          </div>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="popularDropdown">
+          <li><a class="dropdown-item" href="pages-popular-australia.html">Australia</a></li>
+          <li><a class="dropdown-item" href="pages-popular-france.html">France</a></li>
+          <li><a class="dropdown-item" href="pages-popular-japan.html">Japan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Family Friendly Activities Card -->
+    <div class="col-md-4">
+      <div class="dropdown h-100">
+        <button class="btn p-0 w-100 h-100 dropdown-toggle border-0 shadow-sm rounded hover-card" type="button" id="familyDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Thanyapura_Sports_and_Leisure_Club_Phuket.jpg/250px-Thanyapura_Sports_and_Leisure_Club_Phuket.jpg" class="card-img-top rounded-top" alt="Family Friendly Activities">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Family Friendly <br>Activities</h5>
+            </div>
+          </div>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="familyDropdown">
+          <li><a class="dropdown-item" href="pages-family-australia.html">Australia</a></li>
+          <li><a class="dropdown-item" href="pages-family-france.html">France</a></li>
+          <li><a class="dropdown-item" href="pages-family-japan.html">Japan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Plays/Musicals Card -->
+    <div class="col-md-4">
+      <div class="dropdown h-100">
+        <button class="btn p-0 w-100 h-100 dropdown-toggle border-0 shadow-sm rounded hover-card" type="button" id="playsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Gilbert_WShakespeares_Plays.jpg/120px-Gilbert_WShakespeares_Plays.jpg" class="card-img-top rounded-top" alt="Plays/Musicals">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Plays/Musicals</h5>
+            </div>
+          </div>
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="playsDropdown">
+          <li><a class="dropdown-item" href="pages-plays-australia.html">Australia</a></li>
+          <li><a class="dropdown-item" href="pages-plays-france.html">France</a></li>
+          <li><a class="dropdown-item" href="pages-plays-japan.html">Japan</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3 mt-5">
+  <p>© 2025 Online Tour Guide</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function handleSearch() {
+    const input = document.getElementById("searchInput").value.toLowerCase().trim();
+
+    let category = "";
+    let country = "";
+
+    // CATEGORY MATCHING
+    if (input.includes("restaurant")) category = "restaurants";
+    else if (input.includes("fun")) category = "fun";
+    else if (input.includes("outdoor")) category = "outdoor";
+    else if (input.includes("popular")) category = "popular";
+    else if (input.includes("family")) category = "family";
+    else if (input.includes("play") || input.includes("musical")) category = "plays";
+
+    // COUNTRY MATCHING
+    if (input.includes("australia")) country = "Australia";
+    else if (input.includes("france")) country = "France";
+    else if (input.includes("japan")) country = "Japan";
+
+    if (!category || !country) {
+      alert("Please type a category and a country (example: restaurants japan)");
+      return;
+    }
+
+    // BUILD FILE NAME TO MATCH YOUR PROJECT
+    let fileName = "";
+
+    if (category === "restaurants") {
+      fileName = `pages-${country}-restaurants.html`;
+    } else {
+      fileName = `pages-${category}-${country.toLowerCase()}.html`;
+    }
+
+    window.location.href = fileName;
+  }
+</script>
+</body>
+</html>

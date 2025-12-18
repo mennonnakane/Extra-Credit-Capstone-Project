@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+}
+
+.search-bar {
+  border-radius: 50px;
+}
+
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-height: 350px;
+}
+
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card-title {
+  margin-top: 10px;
+}
+
+footer {
+  margin-top: 50px;
+}
